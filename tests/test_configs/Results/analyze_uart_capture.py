@@ -120,8 +120,8 @@ class ChannelData:
         Offset 3: TX Mode  
         Offset 4-7: RX Frequency (big-endian Hz)
         Offset 8-11: TX Frequency (big-endian Hz)
-        Offset 12: RX CTCSS index
-        Offset 13: TX CTCSS index
+        Offset 12: TX CTCSS index
+        Offset 13: RX CTCSS index
         ... more fields ...
         Last 2 bytes: CRC
         """
@@ -140,8 +140,8 @@ class ChannelData:
             self.tx_freq = struct.unpack('>I', data[8:12])[0]
             
             # CTCSS tones
-            self.rx_ctcss_index = data[12]
-            self.tx_ctcss_index = data[13]
+            self.tx_ctcss_index = data[12]
+            self.rx_ctcss_index = data[13]
         else:
             self.channel_index = 0
             self.rx_mode = 0
@@ -431,8 +431,8 @@ def analyze_remaining_fields(packets: List[PMR171Packet]):
     3:     TX Mode  
     4-7:   RX Frequency (big-endian Hz)
     8-11:  TX Frequency (big-endian Hz)
-    12:    RX CTCSS index
-    13:    TX CTCSS index
+    12:    TX CTCSS index
+    13:    RX CTCSS index
     14-25: UNKNOWN (12 bytes) - This is what we're analyzing
     """
     print("\n" + "="*70)

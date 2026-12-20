@@ -398,8 +398,8 @@ Payload breakdown:
   Byte 3:      06           → TX Mode = NFM  
   Bytes 4-7:   08 BC 8C 80  → RX Freq = 146,520,000 Hz (146.52 MHz)
   Bytes 8-11:  08 BC 8C 80  → TX Freq = 146,520,000 Hz
-  Byte 12:     0D           → RX CTCSS = index 13 (100.0 Hz)
-  Byte 13:     0D           → TX CTCSS = index 13 (100.0 Hz)
+  Byte 12:     0D           → TX CTCSS = index 13 (100.0 Hz)
+  Byte 13:     0D           → RX CTCSS = index 13 (100.0 Hz)
   Bytes 14-25: "SIMPLEX\x00\x00\x00\x00\x00" → Channel name
 ```
 
@@ -635,8 +635,8 @@ def parse_channel_packet(data: bytes) -> ChannelData:
     tx_mode = data[3]
     rx_freq = struct.unpack('>I', data[4:8])[0]
     tx_freq = struct.unpack('>I', data[8:12])[0]
-    rx_ctcss = data[12]
-    tx_ctcss = data[13]
+    tx_ctcss = data[12]
+    rx_ctcss = data[13]
     
     # Decode null-terminated ASCII name
     name_bytes = data[14:26]
