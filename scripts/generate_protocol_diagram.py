@@ -274,8 +274,8 @@ def create_packet_structure_diagram():
         ('TX\nMode', 0.5, '#FFCCBC'),
         ('RX Freq\n4 bytes', 1.0, '#FFE0B2'),
         ('TX Freq\n4 bytes', 1.0, '#FFE0B2'),
-        ('RX\nTone', 0.5, '#B2DFDB'),
         ('TX\nTone', 0.5, '#B2DFDB'),
+        ('RX\nTone', 0.5, '#B2DFDB'),
         ('Name\n12 bytes', 1.5, '#F8BBD9'),
         ('CRC', 0.7, '#E1BEE7'),
     ]
@@ -302,8 +302,8 @@ def create_packet_structure_diagram():
         ('0x03', 'TX Mode', 'Mode enum (0-9, 255)'),
         ('0x04-07', 'RX Frequency', 'Big-endian uint32 (Hz)'),
         ('0x08-0B', 'TX Frequency', 'Big-endian uint32 (Hz)'),
-        ('0x0C', 'RX CTCSS Index', 'Tone index (0-55)'),
-        ('0x0D', 'TX CTCSS Index', 'Tone index (0-55)'),
+        ('0x0C', 'TX CTCSS Index', 'Tone index (0-55)'),
+        ('0x0D', 'RX CTCSS Index', 'Tone index (0-55)'),
         ('0x0E-19', 'Channel Name', '12 bytes ASCII, null-term'),
     ]
     

@@ -410,8 +410,8 @@ def build_channel_packet(channel: ChannelData, command: int = Command.CHANNEL_WR
     - 3:     TX Mode
     - 4-7:   RX Frequency (big-endian Hz)
     - 8-11:  TX Frequency (big-endian Hz)
-    - 12:    RX CTCSS index
-    - 13:    TX CTCSS index
+    - 12:    TX CTCSS index
+    - 13:    RX CTCSS index
     - 14-25: Channel name (12 bytes, null-terminated)
     
     Args:
@@ -433,8 +433,8 @@ def build_channel_packet(channel: ChannelData, command: int = Command.CHANNEL_WR
         channel.tx_mode,
         channel.rx_freq_hz,
         channel.tx_freq_hz,
-        channel.rx_ctcss_index,
         channel.tx_ctcss_index,
+        channel.rx_ctcss_index,
         name_bytes[:1],  # First byte of name
         name_bytes[1:12]  # Rest of name
     )
@@ -446,8 +446,8 @@ def build_channel_packet(channel: ChannelData, command: int = Command.CHANNEL_WR
         bytes([channel.tx_mode]) +           # TX mode (1 byte)
         struct.pack('>I', channel.rx_freq_hz) +  # RX freq (4 bytes)
         struct.pack('>I', channel.tx_freq_hz) +  # TX freq (4 bytes)
+        bytes([channel.tx_ctcss_index]) +    # TX CTCSS (1 byte), before RX
         bytes([channel.rx_ctcss_index]) +    # RX CTCSS (1 byte)
-        bytes([channel.tx_ctcss_index]) +    # TX CTCSS (1 byte)
         name_bytes                           # Name (12 bytes)
     )
     
@@ -472,8 +472,8 @@ def parse_channel_packet(data: bytes) -> ChannelData:
     tx_mode = data[3]
     rx_freq = struct.unpack('>I', data[4:8])[0]
     tx_freq = struct.unpack('>I', data[8:12])[0]
-    rx_ctcss = data[12]
-    tx_ctcss = data[13]
+    tx_ctcss = data[12]  # TX first, as the factory software writes it
+    rx_ctcss = data[13]
     
     # Decode name (null-terminated ASCII)
     name_bytes = data[14:26]

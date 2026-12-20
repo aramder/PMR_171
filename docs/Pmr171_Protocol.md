@@ -193,7 +193,7 @@ Write channel configuration to radio memory.
 
 Packet structure (34 bytes total):
 ```
-| A5 A5 A5 A5 | 1D | 40 | CH_H CH_L | RX_MODE TX_MODE | RX_FREQ (4B) | TX_FREQ (4B) | RX_CTCSS TX_CTCSS | ... | CRC_H CRC_L |
+| A5 A5 A5 A5 | 1D | 40 | CH_H CH_L | RX_MODE TX_MODE | RX_FREQ (4B) | TX_FREQ (4B) | TX_CTCSS RX_CTCSS | ... | CRC_H CRC_L |
 ```
 
 | Offset | Size | Field | Description |
@@ -206,8 +206,8 @@ Packet structure (34 bytes total):
 | 9      | 1    | TX Mode | See mode table |
 | 10-13  | 4    | RX Frequency | Big-endian Hz (e.g., 0x08BBB7C0 = 146,520,000 Hz) |
 | 14-17  | 4    | TX Frequency | Big-endian Hz |
-| 18     | 1    | RX CTCSS Index | See CTCSS table (0=None, 1-55=tone) |
-| 19     | 1    | TX CTCSS Index | See CTCSS table (0=None, 1-55=tone) |
+| 18     | 1    | TX CTCSS Index | See CTCSS table (0=None, 1-55=tone) |
+| 19     | 1    | RX CTCSS Index | See CTCSS table (0=None, 1-55=tone) |
 | 20-31  | 12   | Channel Name | Null-terminated ASCII string (max 11 chars + null) |
 | 32-33  | 2    | CRC | CRC-16-CCITT (polynomial 0x1021, init 0xFFFF) |
 
@@ -244,8 +244,8 @@ Breakdown:
 - 06: TX Mode 6 (NFM)  
 - 08 BB B7 C0: RX Freq 146,520,000 Hz (146.52 MHz, big-endian)
 - 08 BB B7 C0: TX Freq 146,520,000 Hz (146.52 MHz, big-endian)
-- 0D: RX CTCSS index 13 (100.0 Hz)
 - 0D: TX CTCSS index 13 (100.0 Hz)
+- 0D: RX CTCSS index 13 (100.0 Hz)
 - 31 30 30 2E 30 48 7A 20 42 6F 74 00: Channel Name "100.0Hz Bot\0"
 - [CRC_H] [CRC_L]: CRC-16-CCITT
 ```

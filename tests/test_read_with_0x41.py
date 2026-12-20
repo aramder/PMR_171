@@ -48,8 +48,8 @@ def read_channel(ser, ch_idx):
             tx_mode = payload[3]
             rx_freq = struct.unpack('>I', payload[4:8])[0]
             tx_freq = struct.unpack('>I', payload[8:12])[0]
-            rx_ctcss = payload[12]
-            tx_ctcss = payload[13]
+            tx_ctcss = payload[12]
+            rx_ctcss = payload[13]
             name = payload[14:26].split(b'\x00')[0].decode('ascii', errors='replace')
             
             return {

@@ -66,8 +66,8 @@ def read_channel(ser, channel: int) -> dict:
     tx_mode = data[3]
     rx_freq = struct.unpack('>I', data[4:8])[0]
     tx_freq = struct.unpack('>I', data[8:12])[0]
-    rx_ctcss = data[12]
-    tx_ctcss = data[13]
+    tx_ctcss = data[12]
+    rx_ctcss = data[13]
     
     name_bytes = data[14:26]
     try:
